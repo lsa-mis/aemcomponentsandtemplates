@@ -209,7 +209,57 @@ select{display:block;max-width:100%;width:min(23rem,100%);padding-inline:.82rem;
 #overview .subhead h2{font-size:1.65rem}
 @media print{.back,.findhead button{display:none!important}#inspector #aboutPane[hidden],#inspector #findPane[hidden]{display:block!important}#findPane{border-top:1px solid var(--border);margin-top:1rem;padding-top:.8rem}}
 @media print{.about{grid-template-columns:1fr 1fr;padding:.5rem 0;break-inside:avoid}.about img{max-height:2.4in}}
-.issuebody p.code{white-space:pre-wrap;overflow-wrap:anywhere}
+.panel>.subhead{row-gap:.3rem}
+#meta{flex-basis:100%}
+.summary{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.55rem 1.4rem;margin:0 0 1.1rem;padding-bottom:1.05rem;border-bottom:1px solid var(--border)}
+.summary div{display:contents}
+.summary dt{color:var(--muted);font-size:.9rem;font-weight:600;line-height:1.9}
+.summary dd{margin:0;color:var(--ink);line-height:1.9}
+.summary .templates{margin:0}
+.criteria{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.criteria li{line-height:1.45}
+.criteria a,.criteria .plain{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.1rem .4rem;padding:.24rem .6rem;border-radius:6px;background:white;border:1px solid var(--border);font-size:.91rem}
+.criteria .plain{color:var(--ink)}
+.criteria a:hover{background:var(--light)}
+.lvl{display:inline-block;font-size:.76rem;font-weight:700;color:#00584e;background:var(--wash);border-radius:4px;padding:.02rem .36rem}
+.fixbox{background:white;border:1px solid var(--border);border-left:4px solid var(--green);border-radius:8px;padding:.8rem 1rem}
+.issuebody .fixbox h3{margin:0 0 .2rem}
+.issuebody .meta{color:var(--muted);font-size:.88rem;margin:-.1rem 0 .35rem}
+.issuebody ol,.issuebody ul.bullets{padding-left:1.4rem;margin:.35rem 0}
+.issuebody ol li::marker{color:var(--green);font-weight:700}
+.issuebody li>p{margin:0}
+.issuebody p+p{margin-top:.45rem}
+.checks{list-style:none;padding:0;margin:.35rem 0;display:grid;gap:.4rem}
+.checks li{display:flex;gap:.55rem;align-items:flex-start;max-width:80ch}
+.checks svg{color:var(--green);margin-top:.17rem}
+.issuebody code,.issuebody kbd,.code pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.issuebody code{font-size:.86em;background:#e6edf3;color:#0a2f4d;border-radius:4px;padding:.08em .34em}
+.issuebody kbd{font-size:.8em;font-weight:600;background:white;border:1px solid #9fb2c1;border-bottom-width:2px;border-radius:4px;padding:.04em .36em}
+.code{margin:.55rem 0 .75rem;max-width:80ch;border:1px solid var(--border);border-radius:10px;background:white;overflow:hidden}
+.codebar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.2rem .25rem .2rem .85rem;background:#f8fafc;border-bottom:1px solid var(--border);color:var(--muted);font-size:.8rem;font-weight:650;letter-spacing:.01em}
+.copy{min-height:32px;padding:.2rem .55rem;border-color:transparent;background:none;color:var(--blue);font-size:.82rem;gap:.35rem}
+.copy:hover{background:var(--light)}
+.copy .ok,.copy.done .doc{display:none}
+.copy.done .ok{display:block}
+.code pre{margin:0;padding:.75rem .95rem;font-size:.84rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#1d2b36;tab-size:2}
+.issuebody .code pre code{background:none;padding:0;font-size:inherit;color:inherit;border-radius:0}
+.c-tag,.c-key{color:#9b2393}
+.c-att{color:#815f03}
+.c-str{color:#c41a16}
+.c-num{color:#1c00cf}
+.c-exp,.c-typ,.c-sel{color:#0b4f79}
+.c-exp{font-weight:600}
+.c-fn{color:#326d74}
+.c-com{color:#5d6c79;font-style:italic}
+.c-pun{color:#5d6c79}
+.issue .sub .status{display:inline-flex;align-items:center;gap:.32rem;padding:.04rem .55rem .04rem .45rem;border-radius:999px;font-size:.85rem;font-weight:650;background:#edf1f4;color:var(--muted)}
+.issue .sub .status.in-progress{background:#e3eef6;color:var(--blue)}
+.issue .sub .status.done{background:var(--wash);color:#00584e}
+@media(forced-colors:active){.issue .sub .status{border:1px solid CanvasText}}
+@media screen and (max-width:43rem){.summary{grid-template-columns:1fr;gap:0}.summary dd{margin-bottom:.55rem}}
+@media print{.copy{display:none}.code{break-inside:avoid;max-width:none}.summary{break-inside:avoid}}
+@media screen and (prefers-reduced-motion:no-preference){.copy.done .ok{animation:pop .35s cubic-bezier(.34,1.45,.64,1)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
 a[target=_blank] svg{display:inline-block;vertical-align:-.15em;margin-left:.3em}
 @media print{a[target=_blank] svg{display:none}}
 :root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.64,1)}
@@ -285,7 +335,7 @@ a.brand:focus-visible{outline-color:var(--yellow);box-shadow:none}
 <section class="panel gallery" aria-labelledby="galleryTitle"><h2 id="galleryTitle">Browse by component</h2><p class="hint">Each screenshot shows the component on a live page. Select one to see what it does and where it is used.</p><ul id="gallery"></ul></section>
 </section>
 <section id="overview" aria-label="Accessibility" hidden>
-<div class="subhead"><h2>Accessibility audit</h2><div class="scope">Manual Testing <b>WCAG 2.1 AA target</b></div></div>
+<div class="subhead"><h2>Accessibility audit</h2><div class="scope"><a id="sheetLink" href="https://docs.google.com/spreadsheets/d/13rLaK2aUpYJy7erSzefvki8ZVSLSEh28gSd4mMKtrM8/edit?gid=671271813#gid=671271813">Manual Testing by Caihui (Google Sheets)</a> <b>WCAG 2.1 AA target</b></div></div>
 <div class="facts" id="facts"></div>
 <div class="grid">
 <section class="panel" aria-labelledby="reachTitle">
@@ -342,7 +392,7 @@ a.brand:focus-visible{outline-color:var(--yellow);box-shadow:none}
 <p>The component count includes page areas such as Page structure. The counts do not measure a compliance rate.</p>
 <p id="labels"></p>
 </details>
-<span class="source">Source: AEM audit workbook, Detailed Findings</span>
+<span class="source">Source: <a id="workbookLink" href="https://docs.google.com/spreadsheets/d/13rLaK2aUpYJy7erSzefvki8ZVSLSEh28gSd4mMKtrM8/edit?gid=671271813#gid=671271813">AEM audit workbook (Google Sheets)</a>, Detailed Findings</span>
 </footer>
 <div class="printOnly" hidden>Source: AEM Template &amp; Component Accessibility Audit (3).xlsx, Detailed Findings</div>
 </div>
@@ -351,11 +401,20 @@ a.brand:focus-visible{outline-color:var(--yellow);box-shadow:none}
 <script type="application/json" id="jira">{"AEM-002": ["https://umlsait.atlassian.net/browse/LAP-3263", "LAP-3263", "In Progress"], "AEM-009": ["https://umlsait.atlassian.net/browse/LAP-3406", "LAP-3406", "Open"], "AEM-018": ["https://umlsait.atlassian.net/browse/LAP-3224", "LAP-3224", "Open"], "AEM-022": ["https://umlsait.atlassian.net/browse/LAP-3231", "LAP-3231", "Open"]}</script>
 <!-- Example page for each template, linked from a component's About tab. Each URL is a test page from a finding that lists only that template. Templates without an entry show as plain text: add "Template name": "https://..." to link one. -->
 <script type="application/json" id="examples">{"Calendar Page": "https://lsa.umich.edu/chem/news-events/all-events.html#view=week", "LSA Baseline Expandable Nav": "https://lsa.umich.edu/technology-services/services/classroom-support-training/installed-software.html", "LSA Baseline Homepage": "https://lsa.umich.edu/ummnh", "LSA Homepage": "https://lsa.umich.edu/", "News & Events": "https://lsa.umich.edu/lsa/news-events.html", "News Search": "https://lsa.umich.edu/lsa/news-events/all-news/search-news.html", "Profile Page": "https://lsa.umich.edu/english/people/staff/sigrid.html", "Publication Summary Page": "https://lsa.umich.edu/pcap/literary-review.html", "Service Template": "https://lsa.umich.edu/technology-services/services/classroom-support-training/installed-software.html"}</script>
+<!-- Remediation status for each finding, shown in the Accessibility tab. Findings not listed are "To do". Use "To do", "In progress" or "Done". -->
+<script type="application/json" id="statuses">{"AEM-002": "In progress"}</script>
 <script>
 'use strict';
 const extras=JSON.parse(document.getElementById('extras').textContent);
 const jira=JSON.parse(document.getElementById('jira').textContent);
 const examples=JSON.parse(document.getElementById('examples').textContent);
+const statuses=JSON.parse(document.getElementById('statuses').textContent);
+const statusOf=r=>statuses[r.id]||statuses[r.base]||'To do';
+const STATUS_ICONS={
+ 'To do':'<svg aria-hidden="true" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3.3 3.3"><circle cx="12" cy="12" r="9"/></svg>',
+ 'In progress':'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+ 'Done':'<svg aria-hidden="true" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.8"/></svg>'
+};
 const data=JSON.parse(document.getElementById('data').textContent);
 const by=id=>document.getElementById(id);
 const unique=items=>Array.from(new Set(items));
@@ -378,6 +437,7 @@ const add=(parent,tag,text,cl='')=>{
  parent.append(node);
  return node
 };
+newTab(by('sheetLink'));newTab(by('workbookLink'));
 const stats=[
  ['Unique findings',findings.length,'M8 5H5v16h14V5h-3M9 3h6v4H9zM9 12h6M9 16h4'],
  ['Component records',data.length,'M3 4h18v16H3zM3 9h18M3 14h18M9 9v11'],
@@ -441,6 +501,167 @@ function pills(ul,names,linked){
   const a=add(add(ul,'li',null,'linked'),'a',n);a.href=examples[n];newTab(a);
  });
 }
+// Findings text is plain prose. Code inside a sentence becomes <code>, key combinations become <kbd>.
+const INLINE=/(<([a-zA-Z][\w-]*)\b[^<>]*>[^<>\n]{0,60}<\/\2>)|(<\/?[a-zA-Z][\w-]*(?:\s[^<>]*)?\/?>)|(\$\{[^}]+\})|(&(?:[a-zA-Z]+|#\d+);)|(^|[\s(])([.#]?[a-zA-Z][\w.#:-]*\{[^}\n]*\}|[a-zA-Z_:][\w:.-]*=(?:"[^"]*"|'[^']*')|(?:[a-z][a-z0-9]*)?(?:[.#][A-Za-z_-][\w{}-]+|\[[^\]\s]+\])+(?![\w\/]|\.[A-Za-z])|(?:aria|data)-[a-z][\w-]*|:{1,2}[a-z][a-z-]+(?:\([^)]*\))?|[a-z]+(?:-[a-z]+)*:(?!\/\/)\.?[a-z0-9#%-]+(?:\.[a-z0-9%-]+)*)|(\b(?:Insert|Shift|Ctrl|Control|Alt|Option|Cmd|Command)\+(?:F\d{1,2}|[A-Z][a-z]*))/g;
+function inline(parent,text){
+ let i=0,m,last=null;INLINE.lastIndex=0;
+ while((m=INLINE.exec(text))){
+  let start=m.index,token=m[0];
+  if(m[7]!==undefined){start+=m[6].length;token=m[7];if(/\.(edu|com|org|net|gov|io)$/i.test(token))continue}
+  if(last&&start===i&&!m[8]&&last.tagName==='CODE')last.textContent+=token;
+  else{parent.append(text.slice(i,start));last=add(parent,m[8]?'kbd':'code',token)}
+  i=start+token.length;
+ }
+ parent.append(text.slice(i));
+}
+// "Editor (now): open the..." shows its label in bold.
+function lead(parent,text){
+ const m=/^([A-Z][\w /&-]{0,24}(?:\s*\([^)]{1,24}\))?):(?:\s+|$)/.exec(text);
+ if(m){add(parent,'strong',m[1]+':');if(m[0].length<text.length)parent.append(' ');text=text.slice(m[0].length)}
+ inline(parent,text);
+}
+// A line is code when it starts with "<", or when it is indented under a step and ends like CSS or a statement.
+const looksCode=s=>/[{};]\s*$/.test(s)||/^[.#][\w-]\S*(?:\s+\S+)*,$/.test(s);
+const tick='<svg aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.8"/></svg>';
+function rich(text,mode){
+ const frag=document.createDocumentFragment();
+ const rows=String(text).replace(/\r/g,'').split('\n').map(l=>{
+  const s=l.trim(),indent=l.length-l.trimStart().length;
+  const kind=!s?'blank':indent<3&&/^\d+[.)]\s/.test(s)?'step':indent<3&&/^[•▪◦-]\s/.test(s)?'bullet':'text';
+  return {l,s,indent,kind,code:kind==='text'&&(s[0]==='<'||indent>=3&&looksCode(s))};
+ });
+ // Placeholder lines between two code lines (such as "…checkbox labels…") belong to the code.
+ for(let i=0;i<rows.length;){
+  if(rows[i].kind!=='text'||rows[i].indent<3){i++;continue}
+  let j=i;while(j<rows.length&&rows[j].kind==='text'&&rows[j].indent>=3)j++;
+  const run=rows.slice(i,j),first=run.findIndex(x=>x.code),last=run.map(x=>x.code).lastIndexOf(true);
+  if(first>=0)for(let k=first;k<=last;k++)run[k].code=true;
+  i=j;
+ }
+ let list=null,item=null,buf=[],home=frag;
+ const flush=()=>{if(buf.length)home.append(codeBlock(buf));buf=[]};
+ for(const x of rows){
+  if(x.code){
+   if(!buf.length){if(x.indent<3||!item)list=item=null;home=item||frag}
+   buf.push(x.l);continue;
+  }
+  flush();
+  if(x.kind==='blank')continue;
+  if(x.kind==='step'){
+   const n=parseInt(x.s,10);
+   if(!list||list.tagName!=='OL'){list=add(frag,'ol');if(n>1)list.start=n}
+   item=add(list,'li');lead(add(item,'p'),x.s.replace(/^\d+[.)]\s*/,''));
+  }else if(x.kind==='bullet'){
+   if(!list||list.tagName!=='UL')list=add(frag,'ul',null,mode==='checks'?'checks':'bullets');
+   item=add(list,'li');
+   if(mode==='checks')item.insertAdjacentHTML('beforeend',tick);
+   inline(add(item,'span'),x.s.replace(/^[•▪◦-]\s*/,''));
+  }else if(x.indent>=3&&item)lead(add(item,'p'),x.s);
+  else{list=item=null;lead(add(frag,'p'),x.s)}
+ }
+ flush();
+ return frag;
+}
+// Syntax colours for code blocks.
+const piece=(parent,cls,text)=>{if(!text)return;if(cls)add(parent,'span',text,cls);else parent.append(text)};
+function scan(out,text,re,each,gap=''){
+ let i=0,m;re.lastIndex=0;
+ while((m=re.exec(text))){if(!m[0]){re.lastIndex++;continue}piece(out,gap,text.slice(i,m.index));each(m);i=re.lastIndex}
+ piece(out,gap,text.slice(i));
+}
+function markup(out,code){
+ scan(out,code,/(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z][\w:-]*)([^<>]*?)(\/?>)|(\$\{[^}]*\})|(&(?:[a-zA-Z]+|#\d+);)/g,m=>{
+  if(m[1])piece(out,'c-com',m[1]);
+  else if(m[3]){piece(out,'c-pun',m[2]);piece(out,'c-tag',m[3]);attributes(out,m[4]);piece(out,'c-pun',m[5])}
+  else if(m[6])piece(out,'c-exp',m[6]);
+  else piece(out,'c-num',m[7]);
+ });
+}
+function attributes(out,text){
+ scan(out,text,/([^\s=]+)(?:(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'>]+))?/g,m=>{
+  piece(out,'c-att',m[1]);
+  if(m[2]){piece(out,'c-pun',m[2]);scan(out,m[3],/\$\{[^}]*\}/g,e=>piece(out,'c-exp',e[0]),'c-str')}
+ });
+}
+function styles(out,code){
+ let inside=false;
+ scan(out,code,/(\/\*[\s\S]*?\*\/)|([{}])|([^{}\/]+|\/)/g,m=>{
+  if(m[1])piece(out,'c-com',m[1]);
+  else if(m[2]){piece(out,'c-pun',m[2]);inside=m[2]==='{'}
+  else if(!inside)piece(out,'c-sel',m[3]);
+  else scan(out,m[3],/([\w-]+)(\s*:\s*)([^;]*)(;?)/g,d=>{piece(out,'c-att',d[1]);piece(out,'c-pun',d[2]);piece(out,'c-num',d[3]);piece(out,'c-pun',d[4])});
+ });
+}
+const KEYWORDS=/^(?:const|let|var|new|function|return|if|else|for|while|of|in|true|false|null|undefined|this|class|import|from|public|private|static|void|final)$/;
+function script(out,code){
+ scan(out,code,/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)|(=>|->|::)/g,m=>{
+  if(m[1])piece(out,'c-com',m[1]);
+  else if(m[2])piece(out,'c-str',m[2]);
+  else if(m[3])piece(out,'c-num',m[3]);
+  else if(m[4])piece(out,KEYWORDS.test(m[4])?'c-key':'c-fn',m[4]);
+  else if(m[5])piece(out,KEYWORDS.test(m[5])?'c-key':/^[A-Z]/.test(m[5])?'c-typ':'',m[5]);
+  else piece(out,'c-key',m[6]);
+ });
+}
+function language(code){
+ if(/^\s*</.test(code))return /\$\{|data-sly-/.test(code)?'HTL':'HTML';
+ if(/->|::|\bdoc\.select\(/.test(code))return 'Java';
+ if(/=>|\bdocument\.|\bwindow\.|\bfunction\b|\b(?:const|let|var)\s/.test(code))return 'JavaScript';
+ if(/\{[^}]*:[^}]*\}|,\s*$/m.test(code))return 'CSS';
+ return 'Code';
+}
+function say(message){by('live').textContent='';setTimeout(()=>{by('live').textContent=message},60)}
+async function copyCode(button,code,pre){
+ let ok=false;
+ try{await navigator.clipboard.writeText(code);ok=true}
+ catch{
+  // No clipboard API (for example on a page that isn't https): select the code and try the older copy command.
+  const range=document.createRange();range.selectNodeContents(pre);
+  const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+  try{ok=document.execCommand('copy')}catch{}
+  if(ok)sel.removeAllRanges();
+ }
+ if(!ok){say('Code selected. Press Command+C or Control+C to copy it.');return}
+ const label=button.querySelector('span');label.textContent='Copied';button.classList.add('done');say('Copied to the clipboard.');
+ clearTimeout(button.reset);button.reset=setTimeout(()=>{label.textContent='Copy';button.classList.remove('done')},1800);
+}
+const docIcon='<svg class="doc" aria-hidden="true" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>';
+const okIcon='<svg class="ok" aria-hidden="true" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function codeBlock(lines){
+ const pad=Math.min(...lines.filter(l=>l.trim()).map(l=>l.length-l.trimStart().length));
+ const code=lines.map(l=>l.slice(pad)).join('\n').trimEnd();
+ const kind=language(code);
+ const box=document.createElement('div');box.className='code';
+ const bar=add(box,'div',null,'codebar');add(bar,'span',kind);
+ const button=add(bar,'button',null,'copy');button.type='button';
+ button.innerHTML=docIcon+okIcon+'<span>Copy</span><span class="sr"> '+kind+' code</span>';
+ const pre=add(box,'pre'),out=add(pre,'code');
+ if(kind==='HTML'||kind==='HTL')markup(out,code);
+ else if(kind==='CSS')styles(out,code);
+ else if(kind==='Java'||kind==='JavaScript')script(out,code);
+ else out.append(code);
+ button.onclick=()=>copyCode(button,code,pre);
+ return box;
+}
+// WCAG criteria become chips that link to W3C's Understanding page for each one.
+const SLUG={'2.4.11':'focus-not-obscured-minimum'};
+const understand=(num,name,level)=>'https://www.w3.org/WAI/'+(/2\.2/.test(level||'')||SLUG[num]?'WCAG22':'WCAG21')+'/Understanding/'+(SLUG[num]||name.toLowerCase().replace(/[^a-z0-9 -]/g,'').trim().replace(/\s+/g,'-'))+'.html';
+function criteria(parent,text){
+ const ul=add(parent,'ul',null,'criteria');
+ const re=/(\d+\.\d+\.\d+)\s+(.+?)\s*\((A{1,3}|WCAG [\d.]+)\)(?=\s*(?:[,;]|$))/g;
+ let rest=text,m;
+ while((m=re.exec(text))){
+  rest=rest.replace(m[0],' ');
+  const a=add(add(ul,'li'),'a');a.href=understand(m[1],m[2],m[3]);
+  add(a,'b',m[1]);a.append(' '+m[2]+' ');add(a,'span',/^A/.test(m[3])?'Level '+m[3]:m[3],'lvl');newTab(a);
+ }
+ for(const part of rest.split(/\s*[;,]\s*/)){
+  const s=part.trim();if(!s)continue;
+  const sc=/(\d+\.\d+\.\d+)\s+(.+)$/.exec(s);
+  if(sc){const a=add(add(ul,'li'),'a',s);a.href=understand(sc[1],sc[2]);newTab(a)}
+  else add(ul,'li',s,'plain');
+ }
+}
 function record(r){
  const item=add(by('issues'),'details',null,'issue');
  const title=add(item,'summary');
@@ -448,27 +669,28 @@ function record(r){
  const txt=add(title,'span');
  add(txt,'span',r.issue,'title');
  const info=add(txt,'span',null,'sub');
+ const state=statusOf(r),pill=add(info,'span',null,'status '+state.toLowerCase().replace(/\s+/g,'-'));
+ pill.innerHTML=(STATUS_ICONS[state]||'')+'<span class="sr">Status: </span>';pill.append(state);
  add(info,'span',count(r.templates.length,'template'));
  add(info,'span',r.owner==='Developer, Editor'?'Developer and editor':r.owner);
  add(info,'span',r.tag.length<=2?'Level '+r.tag:r.tag);
  if(jira[r.id])add(info,'span','Jira '+jira[r.id][1]+': '+jira[r.id][2]);
  title.insertAdjacentHTML('beforeend',down);
  const body=add(item,'div',null,'issuebody');
- const section=(name,v)=>{add(body,'h3',name);if(v)add(body,'p',v)};
- section('Affected element',r.element);
- section('Templates used by pages with this finding'); pills(add(body,'ul',null,'templates'),r.templates);
+ const facts=add(body,'dl',null,'summary');
+ const fact=(label,fill)=>{const row=add(facts,'div');add(row,'dt',label);fill(add(row,'dd'))};
+ fact('Affected element',dd=>inline(dd,r.element));
+ fact(r.templates.length===1?'Template':'Templates',dd=>pills(add(dd,'ul',null,'templates'),r.templates));
+ if(r.wcag)fact('WCAG',dd=>criteria(dd,r.wcag));
  if(r.id==='AEM-026a')add(body,'p','The Detailed Findings worksheet lists Calendar Page for this record. The listed test pages are /rc and /asian.','notice');
- section('What to fix',r.fix);
- if(r.wcag)section('WCAG success criterion',r.wcag);
- if(r.cause){section('Root cause in the live markup (checked 20 Dec 2026)');add(body,'p',r.cause,'code')}
- if(r.detail){section('Detailed remediation');add(body,'p',r.detail,'code')}
- if(r.verify)section('How to verify the fix',r.verify);
- if(r.steps){
-  section('How to reproduce');
-  const ol=add(body,'ol');r.steps.split(/\n+/).filter(l=>l.trim()).forEach(line=>add(ol,'li',line.replace(/^\s*\d+\.\s*/,'')));
- }
- if(r.notes)section('Notes',r.notes);
- section('Test pages and tickets');
+ const fix=add(body,'section',null,'fixbox');add(fix,'h3','What to fix');fix.append(rich(r.fix));
+ const part=(name,text,mode)=>{if(text){add(body,'h3',name);body.append(rich(text,mode))}};
+ if(r.cause){add(body,'h3','Root cause');add(body,'p','Checked in the live markup on 20 Dec 2026.','meta');body.append(rich(r.cause))}
+ part('How to reproduce',r.steps);
+ part('Detailed remediation',r.detail);
+ part('How to verify the fix',r.verify,'checks');
+ part('Notes',r.notes);
+ add(body,'h3','Test pages and tickets');
  const links=add(body,'ul',null,'links');
  for(const url of r.urls){
   const a=add(add(links,'li'),'a',url.replace('https://',''));
@@ -496,7 +718,7 @@ function showGroup(name,announce){
  active=g.name;
  picker.value=active;
  by('selected').textContent=active;
- by('meta').textContent=count(g.areas.length,'template')+', '+count(g.rows.length,'accessibility finding');
+ by('meta').textContent=active+' appears on pages built with '+count(g.areas.length,'template')+' and has '+count(g.rows.length,'accessibility finding')+' so far.';
  by('count').textContent=count(g.rows.length,'finding')+' observed '+(g.areas.length===1?'on pages using ':'across ')+count(g.areas.length,'template');
  by('templateSummary').textContent='Templates ('+g.areas.length+')';
  pills(by('allTemplates'),g.areas,true);
