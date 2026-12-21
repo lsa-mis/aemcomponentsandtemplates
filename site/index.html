@@ -210,6 +210,8 @@ select{display:block;max-width:100%;width:min(23rem,100%);padding-inline:.82rem;
 @media print{.back,.findhead button{display:none!important}#inspector #aboutPane[hidden],#inspector #findPane[hidden]{display:block!important}#findPane{border-top:1px solid var(--border);margin-top:1rem;padding-top:.8rem}}
 @media print{.about{grid-template-columns:1fr 1fr;padding:.5rem 0;break-inside:avoid}.about img{max-height:2.4in}}
 .issuebody p.code{white-space:pre-wrap;overflow-wrap:anywhere}
+a[target=_blank] svg{display:inline-block;vertical-align:-.15em;margin-left:.3em}
+@media print{a[target=_blank] svg{display:none}}
 </style>
 </head>
 <body>
@@ -307,6 +309,7 @@ const groups=unique(data.map(r=>r.component)).sort((a,b)=>a.localeCompare(b,'en'
 const count=(n,s)=>n+' '+s+(n===1?'':'s');
 const icon=(path,size=20)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 const down=icon('m6 9 6 6 6-6'),right=icon('m9 6 6 6-6 6',18);
+const newTab=a=>{a.target='_blank';a.rel='noopener';a.insertAdjacentHTML('beforeend',icon('M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',15)+'<span class="sr"> (opens in a new tab)</span>')};
 const add=(parent,tag,text,cl='')=>{
  const node=document.createElement(tag);
  if(cl)node.className=cl;
@@ -400,10 +403,10 @@ function record(r){
  const links=add(body,'ul',null,'links');
  for(const url of r.urls){
   const a=add(add(links,'li'),'a',url.replace('https://',''));
-  a.href=url;
+  a.href=url;newTab(a);
  }
- if(r.site){const a=add(add(links,'li'),'a','Siteimprove report for '+r.id);a.href=r.site}
- if(jira[r.id]){const j=jira[r.id];const a=add(add(links,'li'),'a','Jira ticket '+j[1]+' ('+j[2]+')');a.href=j[0]}
+ if(r.site){const a=add(add(links,'li'),'a','Siteimprove report for '+r.id);a.href=r.site;newTab(a)}
+ if(jira[r.id]){const j=jira[r.id];const a=add(add(links,'li'),'a','Jira ticket '+j[1]+' ('+j[2]+')');a.href=j[0];newTab(a)}
  add(body,'p','Detailed Findings, row '+r.row,'scopeNote');
 }
 const allIssues=()=>[...by('issues').querySelectorAll('.issue')];
@@ -428,7 +431,7 @@ function showGroup(name,announce){
  by('count').textContent=count(g.rows.length,'finding')+' observed '+(g.areas.length===1?'on pages using ':'across ')+count(g.areas.length,'template');
  by('templateSummary').textContent='Templates ('+g.areas.length+')';
  pills(by('allTemplates'),g.areas);
- const x=extras[active];by('purpose').textContent=x.purpose;by('liveLink').href=x.url;by('liveLink').textContent='View a live example of the '+active;
+ const x=extras[active];by('purpose').textContent=x.purpose;by('liveLink').href=x.url;by('liveLink').textContent='View a live example of the '+active;newTab(by('liveLink'));
  by('about').classList.toggle('wide',x.w/x.h>2.2);
  const im=by('shot');im.src=x.img;im.width=x.w;im.height=x.h;im.alt='Screenshot of the '+active+' on '+x.url.replace('https://','');by('shotCaption').textContent='As seen on '+x.url.replace('https://','')+', December 2026.';
  by('issues').replaceChildren();g.rows.forEach(record);syncAll();
